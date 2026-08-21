@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventify - Smart Event Planner</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+    rel="stylesheet"
+  >
+</head>
+
+<body class="bg-gray-50 min-h-screen p-6">
+
+  <!-- Header -->
+  <header class="max-w-5xl mx-auto flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-2xl font-bold">Eventify</h1>
+      <p class="text-sm text-gray-600">
+        Smart event planner for groups & college clubs
+      </p>
+    </div>
+
+    <nav class="space-x-2">
+      <button
+        onclick="showSection('dashboard')"
+        class="px-3 py-2 rounded-md bg-indigo-600 text-white">
+        Dashboard
+      </button>
+
+      <button
+        onclick="showSection('budget')"
+        class="px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">
+        Budget
+      </button>
+
+      <button
+        onclick="showSection('tasks')"
+        class="px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">
+        Tasks
+      </button>
+
+      <button
+        onclick="showSection('polls')"
+        class="px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">
+        Polls
+      </button>
+    </nav>
+  </header>
+
+
+  <!-- Main Card -->
+  <main class="max-w-5xl mx-auto bg-white rounded-2xl shadow p-6">
+
+    <!-- Dashboard Section -->
+    <section id="dashboard">
+
+      <div class="flex items-start justify-between mb-6">
+        <div>
+          <h2 class="text-xl font-semibold">Your Events</h2>
+          <p class="text-sm text-gray-500">
+            Manage and create events easily
+          </p>
+        </div>
+
+        <div class="text-right">
+          <button
+            onclick="toggleEventForm()"
+            class="px-4 py-2 bg-indigo-600 text-white rounded-lg shadow">
+            + Create New Event
+          </button>
+        </div>
+      </div>
+
+
+      <!-- Event Form -->
+      <div
+        id="eventForm"
+        class="hidden p-4 border rounded-lg bg-gray-50 mb-6">
+
+        <h3 class="font-semibold mb-2">
+          ➕ New Event
+        </h3>
+
+        <form
+          id="newEventForm"
+          class="grid grid-cols-1 md:grid-cols-4 gap-3">
+
+          <input
+            type="text"
+            id="eventName"
+            placeholder="Event Name"
+            class="p-2 border rounded"
+            required
+          >
+
+          <input
+            type="date"
+            id="eventDate"
+            class="p-2 border rounded"
+            required
+          >
+
+          <input
+            type="number"
+            id="eventMembers"
+            placeholder="Members"
+            min="1"
+            class="p-2 border rounded"
+            required
+          >
+
+          <button
+            type="submit"
+            class="bg-green-600 text-white px-4 py-2 rounded">
+            Save
+          </button>
+
+        </form>
+      </div>
+
+
+      <!-- Event List -->
+      <div id="eventList" class="space-y-3">
+      </div>
+
+    </section>
+
+
+    <!-- Budget Section -->
+    <section id="budget" class="hidden">
+
+      <h2 class="text-xl font-semibold mb-4">
+        💰 Budget Plan
+      </h2>
+
+      <p class="text-sm text-gray-600 mb-4">
+        Track expenses and calculate costs in Indian Rupees (₹).
+      </p>
+
+
+      <!-- Budget Table -->
+      <table class="w-full border mb-6">
+
+        <thead class="bg-gray-100">
+
+          <tr>
+            <th class="p-2 border">Item</th>
+            <th class="p-2 border">Cost (₹)</th>
+            <th class="p-2 border">Paid By</th>
+            <th class="p-2 border">Status</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="budgetTable">
+        </tbody>
+
+      </table>
+
+
+      <!-- Totals -->
+      <div class="p-3 bg-gray-50 border rounded mb-6 space-y-1">
+
+        <h3 class="font-semibold">
+          Total Cost:
+          <span id="totalCost">₹0</span>
+        </h3>
+
+        <h3 class="font-semibold text-green-600">
+          Paid Amount:
+          <span id="paidCost">₹0</span>
+        </h3>
+
+        <h3 class="font-semibold text-red-600">
+          Remaining Amount:
+          <span id="remainingCost">₹0</span>
+        </h3>
+
+        <h3 class="font-semibold text-blue-600">
+          Left per Person:
+          <span id="leftPerPerson">₹0</span>
+        </h3>
+
+      </div>
+
+
+      <!-- Members Input -->
+      <div class="flex items-center space-x-2 mb-4">
+
+        <label class="text-sm font-medium">
+          Number of Members:
+        </label>
+
+        <input
+          type="number"
+          id="members"
+          value="4"
+          min="1"
+          class="p-2 border rounded w-20"
+        >
+
+      </div>
+
+
+      <!-- Add Expense -->
+      <div class="p-4 border rounded-lg bg-gray-50 mb-4">
+
+        <h3 class="font-semibold mb-2">
+          ➕ Add New Expense
+        </h3>
+
+        <form
+          id="expenseForm"
+          class="grid grid-cols-1 md:grid-cols-5 gap-3">
+
+          <input
+            type="text"
+            id="item"
+            placeholder="Item"
+            class="p-2 border rounded"
+            required
+          >
+
+          <input
+            type="number"
+            id="cost"
+            placeholder="Cost in ₹"
+            class="p-2 border rounded"
+            required
+          >
+
+          <input
+            type="text"
+            id="paidBy"
+            placeholder="Paid By"
+            class="p-2 border rounded"
+            required
+          >
+
+          <label class="flex items-center space-x-2">
+
+            <input
+              type="checkbox"
+              id="isPaid"
+              class="h-4 w-4"
+            >
+
+            <span class="text-sm">
+              Paid
+            </span>
+
+          </label>
+
+          <button
+            type="submit"
+            class="bg-indigo-600 text-white px-4 py-2 rounded">
+            Add
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <!-- Clear Expenses -->
+      <button
+        onclick="clearExpenses()"
+        class="bg-red-600 text-white px-4 py-2 rounded">
+        Clear All Expenses
+      </button>
+
+    </section>
+
+
+    <!-- Tasks -->
+    <section id="tasks" class="hidden">
+
+      <h2 class="text-xl font-semibold">
+        📋 Tasks Section (Coming Soon)
+      </h2>
+
+    </section>
+
+
+    <!-- Polls -->
+    <section id="polls" class="hidden">
+
+      <h2 class="text-xl font-semibold">
+        🗳️ Polls Section (Coming Soon)
+      </h2>
+
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto text-center text-sm text-gray-500 mt-6">
+
+    Made with ❤️ for college organizers
+
+  </footer>
+
+
+  <!-- JavaScript -->
+  <script>
+
+    // Switch sections
+    function showSection(id) {
+
+      document
+        .querySelectorAll("main section")
+        .forEach(sec => sec.classList.add("hidden"));
+
+      document
+        .getElementById(id)
+        .classList.remove("hidden");
+    }
+
+
+    // Toggle Event Form
+    function toggleEventForm() {
+
+      document
+        .getElementById("eventForm")
+        .classList.toggle("hidden");
+    }
+
+
+    // Create New Event
+    document
+      .getElementById("newEventForm")
+      .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const name =
+          document.getElementById("eventName").value;
+
+        const date =
+          document.getElementById("eventDate").value;
+
+        const members =
+          document.getElementById("eventMembers").value;
+
+
+        if (!name || !date || !members)
+          return;
+
+
+        // Create event card
+        const eventList =
+          document.getElementById("eventList");
+
+        const card =
+          document.createElement("div");
+
+        card.className =
+          "p-4 border rounded-lg shadow bg-white";
+
+
+        card.innerHTML = `
+
+          <h3 class="font-semibold text-lg">
+            ${name}
+          </h3>
+
+          <p class="text-sm text-gray-600">
+            📅 ${date} • 👥 ${members} members
+          </p>
+
+        `;
+
+
+        eventList.appendChild(card);
+
+
+        // Reset form
+        document.getElementById("eventName").value = "";
+        document.getElementById("eventDate").value = "";
+        document.getElementById("eventMembers").value = "";
+
+        toggleEventForm();
+
+      });
+
+
+    // Budget Logic
+    let total = 0;
+    let paid = 0;
+
+
+    function updateTotals() {
+
+      const members =
+        parseInt(
+          document.getElementById("members").value
+        ) || 1;
+
+
+      document.getElementById("totalCost").innerText =
+        "₹" + total;
+
+
+      document.getElementById("paidCost").innerText =
+        "₹" + paid;
+
+
+      document.getElementById("remainingCost").innerText =
+        "₹" + (total - paid);
+
+
+      document.getElementById("leftPerPerson").innerText =
+        "₹" +
+        ((total - paid) / members).toFixed(2);
+    }
+
+
+    // Add Expense
+    document
+      .getElementById("expenseForm")
+      .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+
+        const item =
+          document.getElementById("item").value;
+
+        const cost =
+          parseFloat(
+            document.getElementById("cost").value
+          );
+
+        const paidBy =
+          document.getElementById("paidBy").value;
+
+        const isPaid =
+          document.getElementById("isPaid").checked;
+
+
+        if (!item || !cost || !paidBy)
+          return;
+
+
+        const table =
+          document.getElementById("budgetTable");
+
+        const row =
+          document.createElement("tr");
+
+
+        row.innerHTML = `
+
+          <td class="p-2 border">
+            ${item}
+          </td>
+
+          <td class="p-2 border">
+            ₹${cost}
+          </td>
+
+          <td class="p-2 border">
+            ${paidBy}
+          </td>
+
+          <td class="p-2 border ${
+            isPaid
+              ? 'text-green-600'
+              : 'text-red-600'
+          }">
+
+            ${
+              isPaid
+                ? 'Paid'
+                : 'Unpaid'
+            }
+
+          </td>
+
+        `;
+
+
+        table.appendChild(row);
+
+
+        total += cost;
+
+        if (isPaid)
+          paid += cost;
+
+
+        updateTotals();
+
+
+        // Reset form
+        document.getElementById("item").value = "";
+        document.getElementById("cost").value = "";
+        document.getElementById("paidBy").value = "";
+        document.getElementById("isPaid").checked = false;
+
+      });
+
+
+    // Clear Expenses
+    function clearExpenses() {
+
+      document.getElementById("budgetTable").innerHTML = "";
+
+      total = 0;
+      paid = 0;
+
+      updateTotals();
+    }
+
+
+    // Update per-person amount
+    document
+      .getElementById("members")
+      .addEventListener(
+        "input",
+        updateTotals
+      );
+
+  </script>
+
+</body>
+</html>
